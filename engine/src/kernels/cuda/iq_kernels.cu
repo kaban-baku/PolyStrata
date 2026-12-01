@@ -6530,7 +6530,7 @@ void slots_of(int t, const S& slots, int count, int n_in, int n_out, void* strea
     }
 #endif
 #if !defined(__HIPCC__)
-    if ((t == 16 || t == 17 || t == 22 || t == 19 || t == 29 || t == 18 || t == 21 || t == 23 || t == 11) && n_in == 72 * 32 &&
+    if ((t == 16 || t == 17 || t == 22 || t == 19 || t == 29 || t == 18 || t == 21) && n_in == 72 * 32 &&
         !g_old_kernels && iq_sub8_on()) {
         // 2304 = 9 blocks of 256, ipb 8: 72 calls a row (see mmvq_slots_sub8_kernel)
         const dim3 g16((unsigned) ((n_out + 15) / 16), (unsigned) count);
@@ -6542,8 +6542,6 @@ void slots_of(int t, const S& slots, int count, int n_in, int n_out, void* strea
         case 29: mmvq_slots_sub8_kernel<29, S><<<g16, block, 0, s>>>(slots, rb, n_in, n_out); break;
         case 18: mmvq_slots_sub8_kernel<18, S><<<g16, block, 0, s>>>(slots, rb, n_in, n_out); break;
         case 21: mmvq_slots_sub8_kernel<21, S><<<g16, block, 0, s>>>(slots, rb, n_in, n_out); break;
-        case 23: mmvq_slots_sub8_kernel<23, S><<<g16, block, 0, s>>>(slots, rb, n_in, n_out); break;
-        case 11: mmvq_slots_sub8_kernel<11, S><<<g16, block, 0, s>>>(slots, rb, n_in, n_out); break;
         default: mmvq_slots_sub8_kernel<19, S><<<g16, block, 0, s>>>(slots, rb, n_in, n_out); break;
         }
         check("iq_mmvq_slots");
